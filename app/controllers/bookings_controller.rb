@@ -5,7 +5,7 @@ class BookingsController < ApplicationController
 
   def new
     @flight = Flight.find(params[:flight_id])
-    @bookings = Booking.new(flight: @flight)
+    @booking = Booking.new(flight: @flight)
 
     params[:num_tickets].to_i.times do
       @booking.passengers.build
