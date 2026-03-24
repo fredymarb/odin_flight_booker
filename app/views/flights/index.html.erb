@@ -1,2 +1,63 @@
-<h1>Flights#index</h1>
-<p>Find me in app/views/flights/index.html.erb</p>
+<h1>Search Flights</h1>
+
+<%= form_with url: flights_path, method: :get, local: true do %>
+  <div>
+    <%= label_tag :departure_airport_id, "From" %>
+    <%= select_tag :departure_airport_id,
+      options_from_collection_for_select(
+        @airports,
+        :id,
+        :code,
+        params[:departure_airport_id].presence
+      ),
+      prompt: "Select departure airport"
+    %>
+  </div>
+
+  <div>
+    <%= label_tag :arrival_airport_id, "From" %>
+    <%= select_tag :arrival_airport_id,
+      options_from_collection_for_select(
+        @airports,
+        :id,
+        :code,
+        params[:arrival_airport_id].presence
+      ),
+      prompt: "Select arrival airport"
+    %>
+  </div>
+
+  <div>
+    <%= label_tag :start_datetime, "Date" %>
+    <%= select_tag :start_datetime,
+        options_for_select(
+          @available_dates.map {|date| [date.strftime("%A, %B %d, %Y"), date]},
+          params[:start_datetime].presence
+        ),
+        prompt: "Select flight date"
+    %>
+  </div>
+
+  <div>
+    <%= label_tag :num_tickets, "Passengers" %>
+    <%= select_tag :num_tickets,
+        options_for_select(
+          (1..4),
+          params[:num_tickets].presence
+        )
+    %>
+  </div>
+
+  <%= submit_tag "Search Flight" %>
+<% end %>
+
+<% if @flights.present? %>
+  <% @flights.each do |flight| %>
+  <%= label_tag "flight_#{flight.id}",
+      "#{flight.departure_airport.code} → #{flight.arrival_airport.code}
+        | #{flight.start_datetime.strftime("%A, %B %d, %Y %H:%M")}
+        | Duration: #{flight.duration_in_minutes} minutes" 
+  %>
+        
+  <% end %>
+<% end %>
