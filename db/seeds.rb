@@ -29,11 +29,11 @@ airports.each do |departure|
   airports.each do |arrival|
     next if departure == arrival
 
-    Flight.fing_or_create_by!(
+    Flight.find_or_create_by!(
       departure_airport: departure,
       arrival_airport: arrival,
       start_datetime: Time.current + rand(1..7).days,
-      flight_duration_in_minutes: rand(15..120)
+      duration_in_minutes: rand(15..120)
     )
   end
 end
