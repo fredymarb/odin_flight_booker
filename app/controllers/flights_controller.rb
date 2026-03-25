@@ -10,6 +10,8 @@ class FlightsController < ApplicationController
       .sort
 
     if search_params_present?
+      @num_tickets = params[:num_tickets]
+
       @flights = Flight.search(
         params[:departure_airport_id],
         params[:arrival_airport_id],

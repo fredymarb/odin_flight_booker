@@ -14,7 +14,7 @@ class BookingsController < ApplicationController
 
   def create
     @booking = Booking.new(booking_params)
-    @flight = @booking.flight
+    @flight = Flight.find(booking_params[:flight_id])
 
     if @booking.save
       redirect_to @booking, notice: "Booking successful"
